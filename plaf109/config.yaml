@@ -7,6 +7,7 @@ substitutions:
   friendly_name: Polar Wet Food Feeder
   dashboard: true
   dashboard_path: /dashboard
+  schedule_off_warning: true
 
 esphome:
   name: ${name}
@@ -204,7 +205,9 @@ script:
                 condition:
                   or:
                     - *missed-meal
-                    - switch.is_off: feeding_schedule_enabled
+                    - and:
+                        - lambda: return ${schedule_off_warning | lower};
+                        - switch.is_off: feeding_schedule_enabled
                 then:
                   - if:
                       condition: *missed-meal

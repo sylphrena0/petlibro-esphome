@@ -131,6 +131,7 @@ substitutions:
   friendly_name: Polar Wet Food Feeder  # used in HAOS, dashboard, and default UI
   dashboard: true  # enable custom dashboard, accessible via <device-ip>/dashboard
   dashboard_path: /dashboard  # only required if you want a path that isn't /dashboard
+  schedule_off_warning: true  # show solid red status led while the feeding schedule is off, overriding led setting
 
 packages:
   plaf109: github://sylphrena0/petlibro-esphome/plaf109/config.yaml@main
