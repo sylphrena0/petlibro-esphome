@@ -201,11 +201,21 @@ script:
                       effect: Pulse
           else:
             - if:
-                condition: *missed-meal
+                condition:
+                  or:
+                    - *missed-meal
+                    - switch.is_off: feeding_schedule_enabled
                 then:
-                  - light.turn_on:
-                      id: led_red
-                      effect: Pulse
+                  - if:
+                      condition: *missed-meal
+                      then:
+                        - light.turn_on:
+                            id: led_red
+                            effect: Pulse
+                      else:
+                        - light.turn_on:
+                            id: led_red
+                            effect: none
                 else:
                   - if:
                       condition:
@@ -562,6 +572,8 @@ switch:
       sorting_group_id: feed
     optimistic: true
     restore_mode: RESTORE_DEFAULT_OFF
+    on_state:
+      - *apply-status-led
   - platform: template
     name: "Status LED"
     id: status_led

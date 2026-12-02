@@ -52,6 +52,7 @@ Note that screenshot uses mocked data (this feeder doesn't seem to get that cold
   - switch turns the white led on or off
   - pulses white while wifi is disconnected
   - pulses red while a missed meal warning is active, alternating red/white if wifi is also disconnected
+  - solid red while the feeding schedule is off
   - warnings override the switch
 - play chime
 
